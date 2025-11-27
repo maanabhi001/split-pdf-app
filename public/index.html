@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Split PDF</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="/pdf.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.js";
+    </script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <h1>Split PDF - by Man Singh</h1>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="container">
+
+        <!-- DRAG & DROP BOX -->
+        <div id="dropzone" class="dropzone">
+            <img src="https://play-lh.googleusercontent.com/kXHLqzBASXjDuVVEVPRuFvdLRDU2GAiS7BBA9uOLB-uiKByzt4-YDhmBfuLaWIV_7xJ6"
+                draggable="false">
+            <p class="dz-title">Select PDF file</p>
+            <p class="dz-subtitle">or drag & drop it here</p>
+            <button id="browseBtn" class="btn red">Choose File</button>
+            <input id="fileInput" type="file" accept="application/pdf" hidden />
+        </div>
+
+        <!-- PREVIEW SECTION -->
+        <div id="previewSection" class="preview hidden">
+            <h2>Your PDF</h2>
+
+            <div id="thumbs" class="thumbs"></div>
+
+            <!-- SETTINGS PANEL -->
+            <div class="panel">
+                <h3>Split Options: </h3>
+
+                <label><input type="radio" name="mode" value="single" checked> Split into single pages</label>
+
+                <label>
+                    <input type="radio" name="mode" value="every"> Split every
+                    <input id="everyInput" type="number" value="1" min="1"> pages
+                </label>
+
+                <label>
+                    <input type="radio" name="mode" value="ranges"> Custom ranges
+                    <input id="rangesInput" type="text" placeholder="1-3,5,7-9">
+                </label>
+
+                <label>
+                    <input type="radio" name="mode" value="extract"> Extract pages
+                    <input id="extractInput" type="text" placeholder="2,5,8">
+                </label>
+            </div>
+        </div>
+    </main>
+
+    <!-- FLOATING TOOLBAR -->
+    <div id="toolbar" class="toolbar hidden">
+        <button id="splitBtn" class="btn big red">Split PDF</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
